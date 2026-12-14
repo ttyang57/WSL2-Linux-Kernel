@@ -379,26 +379,25 @@ static void process_completion_packet(struct dxgvmbuschannel *channel,
 			packet = entry;
 			list_del(&packet->packet_list_entry);
 			packet->completed = true;
+			if (packet->buffer_length) {
+				if (packet_length < packet->buffer_length) {
+					DXG_TRACE("invalid size %d Expected:%d",
+						  packet_length,
+						  packet->buffer_length);
+					packet->status = -EOVERFLOW;
+				} else {
+					memcpy(packet->buffer,
+					       hv_pkt_data(desc),
+					       packet->buffer_length);
+				}
+			}
+			complete(&packet->wait);
 			break;
 		}
 	}
 	spin_unlock_irqrestore(&channel->packet_list_mutex, flags);
-	if (packet) {
-		if (packet->buffer_length) {
-			if (packet_length < packet->buffer_length) {
-				DXG_TRACE("invalid size %d Expected:%d",
-					packet_length,
-					packet->buffer_length);
-				packet->status = -EOVERFLOW;
-			} else {
-				memcpy(packet->buffer, hv_pkt_data(desc),
-				       packet->buffer_length);
-			}
-		}
-		complete(&packet->wait);
-	} else {
+	if (!packet)
 		DXG_ERR("did not find packet to complete");
-	}
 }
 
 /* Receive callback for messages from the host */
