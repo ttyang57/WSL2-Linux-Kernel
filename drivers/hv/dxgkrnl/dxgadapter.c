@@ -1263,10 +1263,10 @@ void dxgsyncobject_destroy(struct dxgprocess *process,
 		if (syncobj->cpu_event) {
 			host_event = syncobj->host_event;
 			if (host_event->cpu_event) {
-				eventfd_ctx_put(host_event->cpu_event);
 				if (host_event->hdr.event_id)
 					dxgglobal_remove_host_event(
 						&host_event->hdr);
+				eventfd_ctx_put(host_event->cpu_event);
 				host_event->cpu_event = NULL;
 			}
 		}

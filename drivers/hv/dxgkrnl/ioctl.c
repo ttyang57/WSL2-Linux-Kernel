@@ -3625,10 +3625,10 @@ cleanup:
 				dxgglobal_get_host_event(host_event_id);
 			if (host_event) {
 				eventfd_ctx_put(event);
-				event = NULL;
 				kfree(host_event);
 				host_event = NULL;
 			}
+			event = NULL;
 		}
 		if (event)
 			eventfd_ctx_put(event);
@@ -3860,10 +3860,10 @@ cleanup:
 				dxgglobal_get_host_event(host_event_id);
 			if (host_event) {
 				eventfd_ctx_put(event);
-				event = NULL;
 				kfree(host_event);
 				host_event = NULL;
 			}
+			event = NULL;
 		}
 		if (event)
 			eventfd_ctx_put(event);
@@ -4034,7 +4034,6 @@ cleanup:
 				if (async_host_event->hdr.event_type ==
 				    dxghostevent_cpu_event) {
 					eventfd_ctx_put(event);
-					event = NULL;
 					kfree(async_host_event);
 					async_host_event = NULL;
 				} else {
@@ -4042,6 +4041,7 @@ cleanup:
 					DXGKRNL_ASSERT(0);
 				}
 			}
+			event = NULL;
 		}
 		if (event)
 			eventfd_ctx_put(event);
