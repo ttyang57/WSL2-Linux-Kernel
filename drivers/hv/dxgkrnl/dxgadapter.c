@@ -289,9 +289,6 @@ void dxgdevice_stop(struct dxgdevice *device)
 	list_for_each_entry(alloc, &device->alloc_list_head, alloc_list_entry) {
 		dxgallocation_stop(alloc);
 	}
-	dxgdevice_release_alloc_list_lock(device);
-
-	hmgrtable_lock(&device->process->handle_table, DXGLOCK_EXCL);
 	list_for_each_entry(pqueue, &device->pqueue_list_head,
 			    pqueue_list_entry) {
 		dxgpagingqueue_stop(pqueue);
@@ -300,7 +297,7 @@ void dxgdevice_stop(struct dxgdevice *device)
 			    syncobj_list_entry) {
 		dxgsyncobject_stop(syncobj);
 	}
-	hmgrtable_unlock(&device->process->handle_table, DXGLOCK_EXCL);
+	dxgdevice_release_alloc_list_lock(device);
 	DXG_TRACE("Device stopped: %p", device);
 }
 

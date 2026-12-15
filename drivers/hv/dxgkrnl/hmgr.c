@@ -447,7 +447,6 @@ void hmgrtable_free_handle(struct hmgrtable *table, enum hmgrentry_type t,
 	if (is_handle_valid(table, h, true, t)) {
 		DXGKRNL_ASSERT(table->free_count < table->table_size);
 		entry = &table->entry_table[i];
-		entry->unique = 1;
 		entry->type = HMGRENTRY_TYPE_FREE;
 		entry->destroyed = 0;
 		if (entry->unique != HMGRHANDLE_UNIQUE_MAX)
